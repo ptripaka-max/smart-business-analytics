@@ -4,6 +4,8 @@ A Streamlit dashboard for exploring small-business sales exports. It calculates 
 
 This public portfolio repository contains the dashboard and its analytics library. The standalone AI Skill has a separate release candidate. Agensi compatibility has yet to be verified.
 
+[Open the live Streamlit dashboard](https://smart-business-analytics-daqwekyyyywj2wcwmejt6z.streamlit.app)
+
 ## Features
 
 - Import CSV and XLSX sales exports. Legacy XLS requires an optional `xlrd` installation.
