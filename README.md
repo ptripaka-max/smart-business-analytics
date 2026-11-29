@@ -1,12 +1,12 @@
 # Smart Business Analytics
 
-A small, transparent Streamlit dashboard for analysing sales exports. Upload a CSV or Excel file to track revenue, gross profit, margin, product and category performance, unusual sales days, and practical recommendations.
+A Streamlit dashboard for exploring small-business sales exports. It calculates revenue, cost of goods, gross profit, and gross margin, then shows how those metrics vary by period, product, and category.
 
-This is a portfolio project designed for small-business sales data. It is not an accounting system, investment adviser, or autonomous AI agent.
+This public portfolio repository contains the dashboard and its analytics library. The standalone AI Skill has a separate release candidate. Agensi compatibility has yet to be verified.
 
 ## Features
 
-- Import CSV, XLS, and XLSX sales exports.
+- Import CSV and XLSX sales exports. Legacy XLS requires an optional `xlrd` installation.
 - Validate the data before calculations.
 - Calculate revenue, cost of goods, gross profit, and gross margin.
 - Filter by date range and product category; compare core metrics with the preceding period.
@@ -36,8 +36,8 @@ source .venv/bin/activate
 Install dependencies and start the dashboard:
 
 ```bash
-pip install -r requirements.txt
-streamlit run app.py
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
 ```
 
 The app opens at `http://localhost:8501`. Select **Demo data** to explore it immediately.
@@ -75,19 +75,21 @@ For every sales row:
 - **Gross profit** = `revenue − cost of goods`
 - **Gross margin** = `gross profit ÷ revenue × 100`
 
-Anomaly detection groups revenue by day and flags a day when it is at least **two standard deviations** above or below the selected period's average daily revenue. It is a signal to investigate, not proof of a problem.
+Anomaly detection groups revenue by observed date and flags days at least **two population standard deviations** from the selected period's mean. It requires at least seven observed dates with varying revenue. Dates absent from the input are skipped. Use each flag as a starting point for investigation.
 
 Recommendations are rules based on the same data visible in the dashboard: loss-making products, low overall margin, and unusually low sales days. They are intentionally explainable and do not make financial decisions.
 
 ## Tests
 
 ```bash
-pytest -q
+python -m pytest -q tests
 ```
 
 The test suite covers column mapping, validation, financial formulas, date filtering, anomaly detection, recommendations, and reproducible demo data. GitHub Actions runs it on every push and pull request.
 
 ## Project structure
+
+`app.py` handles uploads, filtering, charts, and dashboard presentation. The analytics module uses pandas and NumPy for input validation, calculations, aggregations, and recommendations. The public tests exercise the library independently of Streamlit.
 
 ```text
 .
@@ -101,8 +103,8 @@ The test suite covers column mapping, validation, financial formulas, date filte
 
 ## Privacy and limitations
 
-- Do not commit real customer exports, credentials, or Streamlit secrets.
-- Gross profit uses the direct `unit_cost` supplied in the upload. It does not include rent, salaries, tax, refunds, marketing, or other overhead.
+- Keep customer exports, credentials, and Streamlit secrets local. Use the built-in synthetic demo when sharing screenshots or reproducing issues publicly.
+- The dashboard uses the supplied direct unit cost to calculate gross profit. Account for rent, salaries, tax, refunds, marketing, and other overhead separately.
 - Validate the inputs and use professional accounting advice before taking material business decisions.
 
 ## License
