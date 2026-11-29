@@ -3,17 +3,59 @@ __pycache__/
 *.py[cod]
 *.egg-info/
 .pytest_cache/
+.ruff_cache/
+.mypy_cache/
 .coverage
 htmlcov/
 .venv/
+.venv_*/
+.venv-*/
 venv/
 env/
+
+# Commercial distribution workspace and generated builds
+/agensi_skill/
+/dist/
+/build/
+*.zip
 
 # Streamlit
 .streamlit/secrets.toml
 
-# Local data and editor files
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+secrets.toml
+secrets.json
+credentials.json
+credentials.toml
+api_key.txt
+api_keys.txt
+*.pem
+*.key
+*.p12
+*.pfx
+.aws/
+
+# Local data, temporary files, and editor files
 uploads/
+private_data/
+business_data/
+exports/
+*.csv
+*.tsv
+*.xls
+*.xlsx
+*.xlsm
+*.db
+*.sqlite
+*.sqlite3
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
 *.log
 .DS_Store
 .vscode/

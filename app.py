@@ -22,7 +22,6 @@ from smart_business_analytics.analytics import (
     summary_metrics,
 )
 
-
 st.set_page_config(page_title="Smart Business Analytics", page_icon="📊", layout="wide")
 
 
